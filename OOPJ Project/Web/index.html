@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Learning Planner - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Skill Planner</span>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="#" onclick="showDashboard()" class="active">Dashboard</a></li>
+                <li><a href="#" onclick="showAddSkill()">Add Skill</a></li>
+                <li><a href="#" onclick="showReports()">Reports</a></li>
+                <li><a href="#" onclick="showSettings()">Settings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="dashboard-header">
+                <h1>Welcome to Your Learning Dashboard</h1>
+                <p>Track your progress and achieve your learning goals</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Active Skills</div>
+                        <div class="stat-value" id="activeSkillsCount">0</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Hours This Week</div>
+                        <div class="stat-value" id="weeklyHours">0</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Total Hours</div>
+                        <div class="stat-value" id="totalHours">0</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Avg Completion</div>
+                        <div class="stat-value" id="avgCompletion">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="section-title">
+                <h2>Your Skills</h2>
+                <button class="btn btn-primary" onclick="showAddSkill()">
+                    <i class="fas fa-plus"></i> Add New Skill
+                </button>
+            </div>
+
+            <div class="skills-grid" id="skillsGrid">
+                <!-- Skills will be populated here -->
+            </div>
+
+            <!-- Alerts Section -->
+            <div class="alerts-section">
+                <h3>Alerts & Insights</h3>
+                <div id="alertsContainer" class="alerts-container">
+                    <!-- Alerts will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Skill Section -->
+        <section id="addSkillSection" class="section">
+            <div class="form-container">
+                <h2>Create a New Skill</h2>
+                <form id="addSkillForm" onsubmit="addSkill(event)">
+                    <div class="form-group">
+                        <label for="skillName">Skill Name*</label>
+                        <input type="text" id="skillName" required placeholder="e.g., Learn Java, Guitar, Web Development">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="skillCategory">Category*</label>
+                            <select id="skillCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Languages">Languages</option>
+                                <option value="Music">Music</option>
+                                <option value="Art">Art</option>
+                                <option value="Business">Business</option>
+                                <option value="Science">Science</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="skillPriority">Priority*</label>
+                            <select id="skillPriority" required>
+                                <option value="HIGH">High</option>
+                                <option value="MEDIUM" selected>Medium</option>
+                                <option value="LOW">Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skillTarget">Target Completion Date*</label>
+                        <input type="date" id="skillTarget" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skillDescription">Description</label>
+                        <textarea id="skillDescription" placeholder="What do you want to learn about this skill?" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Milestones</label>
+                        <div id="milestonesContainer" class="milestones-input">
+                            <div class="milestone-input">
+                                <input type="text" placeholder="Milestone name" class="milestone-name">
+                                <input type="date" class="milestone-date">
+                                <button type="button" onclick="removeMilestone(this)" class="btn-small">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addMilestoneInput()" class="btn btn-secondary">
+                            <i class="fas fa-plus"></i> Add Milestone
+                        </button>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Create Skill</button>
+                        <button type="button" class="btn btn-secondary" onclick="showDashboard()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reportsSection" class="section">
+            <h2>Reports & Analytics</h2>
+
+            <div class="reports-grid">
+                <div class="report-card">
+                    <h3>Weekly Performance</h3>
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+
+                <div class="report-card">
+                    <h3>Skills Progress</h3>
+                    <canvas id="progressChart"></canvas>
+                </div>
+
+                <div class="report-card">
+                    <h3>Category Distribution</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+                <div class="report-card">
+                    <h3>Most Active Skill</h3>
+                    <div id="mostActiveSkill" class="most-active-card">
+                        <!-- Will be populated -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-card full-width">
+                <h3>Lagging Skills (Deadline Alert)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Skill</th>
+                            <th>Completion %</th>
+                            <th>Target Date</th>
+                            <th>Days Remaining</th>
+                        </tr>
+                    </thead>
+                    <tbody id="laggingSkillsTable">
+                        <!-- Will be populated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settingsSection" class="section">
+            <div class="settings-container">
+                <h2>Settings</h2>
+
+                <div class="settings-group">
+                    <h3>Data Management</h3>
+                    <button class="btn btn-secondary" onclick="exportData()">
+                        <i class="fas fa-download"></i> Export Data (JSON)
+                    </button>
+                    <button class="btn btn-secondary" onclick="importData()">
+                        <i class="fas fa-upload"></i> Import Data (JSON)
+                    </button>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Data</h3>
+                    <button class="btn btn-danger" onclick="clearAllData()">
+                        <i class="fas fa-trash"></i> Clear All Data
+                    </button>
+                </div>
+
+                <div class="settings-group">
+                    <h3>About</h3>
+                    <p>Skill Learning Planner v1.0</p>
+                    <p>A beautiful way to track your learning journey and achieve your goals.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Skill Detail Modal -->
+    <div id="skillModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSkillModal()">&times;</span>
+            <div id="skillModalContent">
+                <!-- Content will be populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Log Session Modal -->
+    <div id="sessionModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSessionModal()">&times;</span>
+            <h2>Log Study Session</h2>
+            <form onsubmit="logSession(event)">
+                <div class="form-group">
+                    <label for="sessionDate">Date</label>
+                    <input type="date" id="sessionDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="sessionHours">Hours Spent</label>
+                    <input type="number" id="sessionHours" step="0.5" min="0.5" required>
+                </div>
+                <div class="form-group">
+                    <label for="sessionNotes">Notes</label>
+                    <textarea id="sessionNotes" rows="4" placeholder="What did you learn today?"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Log Session</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeSessionModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Milestone Modal -->
+    <div id="milestoneModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeMilestoneModal()">&times;</span>
+            <h2 id="milestoneModalTitle">Add Milestone</h2>
+            <form onsubmit="saveMilestone(event)">
+                <input type="hidden" id="editMilestoneId">
+                <div class="form-group">
+                    <label for="milestoneName">Milestone Name*</label>
+                    <input type="text" id="milestoneName" required placeholder="e.g., Learn Loops, Understand OOP">
+                </div>
+                <div class="form-group">
+                    <label for="milestoneDate">Target Date*</label>
+                    <input type="date" id="milestoneDate" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Milestone</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeMilestoneModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <!-- API Client Script -->
+    <script src="js/api-client.js"></script>
+    <!-- App Script -->
+    <script src="js/app.js"></script>
+</body>
+</html>
